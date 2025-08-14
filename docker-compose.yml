@@ -1,0 +1,15 @@
+version: "3.8"
+services:
+  api:
+    image: ${API_IMAGE:-ghcr.io/OWNER/REPO-api:latest}
+    environment:
+      - PORT=5000
+    restart: unless-stopped
+
+  web:
+    image: ${WEB_IMAGE:-ghcr.io/OWNER/REPO-web:latest}
+    ports:
+      - "80:80"
+    depends_on:
+      - api
+    restart: unless-stopped
